@@ -1400,6 +1400,19 @@ footer {
 /* ---- ADMIN PAGE STYLES ---- */
 .admin-section {
   background: var(--black);
+  font-family: var(--font-body);
+}
+
+.admin-section :where(p, a, li, td, th, label, input, select, textarea, button) {
+  font-family: var(--font-body);
+}
+
+.admin-section :where(.hero-title, .panel-head h3, .modal h3, .card-value) {
+  font-family: var(--font-display);
+}
+
+.admin-section :where(.profile-name, .mini-name, .customer-card h4) {
+  font-family: var(--font-heading);
 }
 
 /* Admin Hero Section */
@@ -1446,11 +1459,12 @@ footer {
 }
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 700;
+  line-height: 1.15;
   color: var(--off-white);
   margin-bottom: 16px;
-  letter-spacing: -1px;
+  letter-spacing: 0;
 }
 .hero-sub {
   font-size: 0.98rem;
