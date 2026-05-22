@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Velour Restaurant — Premium fine dining experience with exquisite flavors and unmatched hospitality.">
+  <title>Velour Restaurant | Premium Fine Dining</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div id="scroll-progress"></div>
+
+<!-- Custom Cursor -->
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+<!-- Toast Container -->
+<div class="toast-container"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+    <div>
+      <div class="logo-text">VELOUR</div>
+      <div class="logo-sub">Fine Dining</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="booking.html">Reservations</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="admin.html">Admin</a></li>
+  </ul>
+  <div class="nav-actions">
+      <a href="cart.html" class="cart-btn">
+      <i class="fa-solid fa-cart-shopping"></i> <span class="cart-count" style="display:none">0</span>
+    </a>
+    <button class="btn-login" data-open="auth">Login</button>
+    <button class="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Menu</a>
+  <a href="about.html">About</a>
+  <a href="booking.html">Reservations</a>
+  <a href="contact.html">Contact</a>
+  <a href="cart.html">Cart <i class="fa-solid fa-cart-shopping"></i></a>
+  <a href="admin.html">Admin</a>
+</div>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">★ Michelin Starred Restaurant</div>
+    <h1 class="hero-heading">
+      Experience the Art of
+      <span class="typing-text typing-cursor">Fine Dining</span>
+    </h1>
+    <p class="hero-desc">Where every plate is a canvas, every flavor a memory. We craft culinary masterpieces that transcend the ordinary and transform dining into an unforgettable experience.</p>
+    <div class="hero-cta">
+      <a href="booking.html" class="btn btn-primary">
+        <i class="fa-solid fa-calendar-days"></i> Book a Table
+      </a>
+      <a href="menu.html" class="btn btn-outline">
+        <i class="fa-solid fa-utensils"></i> Explore Menu
+      </a>
+    </div>
+  </div>
+  <!-- Floating Cards -->
+  <div class="hero-cards">
+    <div class="hero-card float-1">
+    <div class="hero-card-icon"><i class="fa-solid fa-star"></i></div>
+      <div class="hero-card-text">
+        <strong>Michelin Stars</strong>
+        <span>Awarded 2019 – 2025</span>
+      </div>
+    </div>
+    <div class="hero-card float-2">
+    <div class="hero-card-icon"><i class="fa-solid fa-user-chef"></i></div>
+      <div class="hero-card-text">
+        <strong>Master Chefs</strong>
+        <span>World-class culinary team</span>
+      </div>
+    </div>
+    <div class="hero-card float-3">
+    <div class="hero-card-icon"><i class="fa-solid fa-seedling"></i></div>
+      <div class="hero-card-text">
+        <strong>Farm to Table</strong>
+        <span>Locally sourced ingredients</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS SECTION -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <span class="stat-number" data-target="15000" data-suffix="+">500+</span>
+      <span class="stat-label">Happy Guests</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-number" data-target="280" data-suffix="+">280+</span>
+      <span class="stat-label">Menu Items</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-number" data-target="12" data-suffix="">12</span>
+      <span class="stat-label">Years of Excellence</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-number" data-target="3" data-suffix="">3</span>
+      <span class="stat-label">Michelin Stars</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED DISHES -->
+<section class="featured-section">
+  <div class="section-header center">
+    <div class="section-label"><span>Our Signature</span></div>
+    <h2 class="section-title">Featured <em>Creations</em></h2>
+    <p class="section-subtitle">Handcrafted by our award-winning chefs using the finest seasonal ingredients from around the world.</p>
+  </div>
+  <div class="featured-slider-wrap dishes-slider-wrap">
+    <div class="dishes-slider" data-per-view="3">
+      <!-- Populated by menu.js -->
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn slider-btn-prev">←</button>
+      <button class="slider-btn slider-btn-next">→</button>
+    </div>
+    <div class="slider-dots"></div>
+  </div>
+  <div style="text-align:center;margin-top:48px">
+    <a href="menu.html" class="btn btn-outline">View Full Menu →</a>
+  </div>
+</section>
+
+<!-- SPECIALS SECTION -->
+<section class="specials-section">
+  <div class="specials-grid">
+    <div class="specials-img-wrap reveal-left">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt="Special Offer">
+      <div class="offer-tag">
+        <span class="discount">20%</span>
+        <span class="offer-text">Off — Weekday Lunch Special</span>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="section-header">
+        <div class="section-label"><span>Today's Specials</span></div>
+        <h2 class="section-title">Chef's <em>Recommendations</em></h2>
+        <p class="section-subtitle">Our executive chef personally curates daily specials from the freshest market arrivals.</p>
+      </div>
+      <div class="specials-list" data-stagger>
+        <div class="special-item">
+          <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=100&q=80" alt="Butter Chicken">
+          <div class="special-info">
+            <div class="special-name">Butter Chicken Royal</div>
+            <div class="special-desc">Tandoori chicken in velvety tomato-butter sauce, saffron rice</div>
+          </div>
+          <span class="special-price">$19.99</span>
+        </div>
+        <div class="special-item">
+          <img src="https://images.unsplash.com/photo-1612874742237-6526221588e3?w=100&q=80" alt="Carbonara">
+          <div class="special-info">
+            <div class="special-name">Carbonara Perfetto</div>
+            <div class="special-desc">Traditional Roman carbonara with guanciale, Pecorino Romano</div>
+          </div>
+          <span class="special-price">$21.99</span>
+        </div>
+        <div class="special-item">
+          <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=100&q=80" alt="Soufflé">
+          <div class="special-info">
+            <div class="special-name">Chocolate Soufflé</div>
+            <div class="special-desc">Valrhona dark chocolate soufflé with vanilla crème anglaise</div>
+          </div>
+          <span class="special-price">$14.99</span>
+              <p style="font-size:.74rem;color:var(--text-muted);margin-top:12px"><i class="fa-solid fa-lock"></i> We respect your privacy. Unsubscribe at any time.</p>
+        <div class="special-item">
+          <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=100&q=80" alt="Negroni">
+          <div class="special-info">
+            <div class="special-name">Aged Negroni</div>
+            <div class="special-desc">Barrel-aged gin, Campari, sweet vermouth, orange twist</div>
+          </div>
+          <span class="special-price">$16.99</span>
+        </div>
+      </div>
+      <div style="margin-top:32px">
+        <a href="menu.html" class="btn btn-primary">Explore All Dishes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHEF SECTION -->
+<section class="chef-section">
+  <div class="section-header center">
+    <div class="section-label"><span>The People Behind the Magic</span></div>
+    <h2 class="section-title">Meet Our <em>Culinary Artists</em></h2>
+    <p class="section-subtitle">Our kitchen is led by internationally celebrated chefs with decades of passion and Michelin-starred expertise.</p>
+  </div>
+  <div class="chef-grid">
+    <div class="chef-card reveal">
+      <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&q=80" alt="Chef Antoine">
+      <div class="chef-overlay"></div>
+      <div class="chef-info">
+        <div class="chef-name">Chef Antoine Beaumont</div>
+        <div class="chef-role">Executive Chef & Co-founder</div>
+        <p class="chef-bio">A Paris-trained culinary maestro with 3 Michelin stars and 28 years of global experience across 14 countries.</p>
+      </div>
+    </div>
+    <div class="chef-card reveal">
+      <img src="https://images.unsplash.com/photo-1530099486328-e021101a494a?w=600&q=80" alt="Chef Priya">
+      <div class="chef-overlay"></div>
+      <div class="chef-info">
+        <div class="chef-name">Chef Priya Nair</div>
+        <div class="chef-role">Head of Indian & Asian Cuisine</div>
+        <p class="chef-bio">Raised in Mumbai, trained in Tokyo. Priya blends traditional Indian spices with Japanese precision in every dish.</p>
+      </div>
+    </div>
+    <div class="chef-card reveal">
+      <img src="https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?w=600&q=80" alt="Chef Marco">
+      <div class="chef-overlay"></div>
+      <div class="chef-info">
+        <div class="chef-name">Chef Marco Ricci</div>
+        <div class="chef-role">Pastry & Dessert Chef</div>
+        <p class="chef-bio">Former head pastry chef at Eleven Madison Park. Marco's desserts are edible poetry — each one a work of art.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-header center">
+    <div class="section-label"><span>What Guests Are Saying</span></div>
+    <h2 class="section-title">Words of <em>Praise</em></h2>
+    <p class="section-subtitle">Don't just take our word for it — hear from those who've experienced the Velour difference.</p>
+  </div>
+  <div class="testimonials-carousel">
+    <div class="testimonials-track">
+      <div class="testimonial-card">
+        <div class="test-rating">★★★★★</div>
+        <div class="quote-icon">"</div>
+        <p class="testimonial-text">An absolutely transcendent dining experience. The truffle tagliatelle had me questioning every pasta dish I'd ever had before. The ambiance, the service, the food — perfection in every sense.</p>
+        <div class="testimonial-author">
+          <img src="https://i.pravatar.cc/100?img=1" alt="Sarah K" class="author-avatar">
+          <div>
+            <span class="author-name">Sarah Kellerman</span>
+            <span class="author-tag">Food Critic, The Daily Times</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="test-rating">★★★★★</div>
+        <div class="quote-icon">"</div>
+        <p class="testimonial-text">Our anniversary dinner at Velour was nothing short of magical. Every single dish was a masterpiece. Chef Antoine personally came to our table — such incredible personal touch. We'll be back for every special occasion.</p>
+        <div class="testimonial-author">
+          <img src="https://i.pravatar.cc/100?img=5" alt="James M" class="author-avatar">
+          <div>
+            <span class="author-name">James & Maria Chen</span>
+            <span class="author-tag">Anniversary Guests</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="test-rating">★★★★★</div>
+        <div class="quote-icon">"</div>
+        <p class="testimonial-text">I've dined at three-Michelin-starred restaurants across Paris, Tokyo, and New York. Velour stands among the very best. The chocolate soufflé alone is worth the trip from London.</p>
+        <div class="testimonial-author">
+          <img src="https://i.pravatar.cc/100?img=8" alt="Oliver" class="author-avatar">
+          <div>
+            <span class="author-name">Oliver Grant</span>
+            <span class="author-tag">Travel & Dining Blogger</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="test-rating">★★★★★</div>
+        <div class="quote-icon">"</div>
+        <p class="testimonial-text">The butter chicken here is unlike anything I've had before — refined, luxurious, yet deeply authentic. Chef Priya's touch is extraordinary. Already made my next reservation.</p>
+        <div class="testimonial-author">
+          <img src="https://i.pravatar.cc/100?img=12" alt="Aisha" class="author-avatar">
+          <div>
+            <span class="author-name">Aisha Patel</span>
+            <span class="author-tag">Regular Guest</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center;gap:12px;margin-top:32px">
+      <button class="slider-btn prev-btn">←</button>
+      <button class="slider-btn next-btn">→</button>
+    </div>
+    <div class="slider-dots carousel-dots" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <div class="section-header center">
+    <div class="section-label"><span>Visual Feast</span></div>
+    <h2 class="section-title">A Glimpse of <em>Velour</em></h2>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=80" alt="Restaurant Interior">
+      <div class="gallery-item-overlay"><i class="fa-solid fa-magnifying-glass"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80" alt="Indian Cuisine">
+      <div class="gallery-item-overlay"><i class="fa-solid fa-magnifying-glass"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1473093226795-af9932fe5856?w=400&q=80" alt="Pasta">
+      <div class="gallery-item-overlay"><i class="fa-solid fa-magnifying-glass"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&q=80" alt="Cocktails">
+      <div class="gallery-item-overlay"><i class="fa-solid fa-magnifying-glass"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&q=80" alt="Dessert">
+      <div class="gallery-item-overlay"><i class="fa-solid fa-magnifying-glass"></i></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="Burger">
+      <div class="gallery-item-overlay"><i class="fa-solid fa-magnifying-glass"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="newsletter-inner">
+    <div class="reveal-left">
+      <div class="section-label"><span>Stay Connected</span></div>
+      <h2 class="section-title" style="margin-bottom:8px">Join Our <em>Inner Circle</em></h2>
+      <p style="font-size:.9rem;color:var(--text-muted);line-height:1.7">Get exclusive access to new menu launches, chef's table events, and members-only offers delivered to your inbox.</p>
+    </div>
+    <div class="reveal-right">
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email address..." required>
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+      <p style="font-size:.74rem;color:var(--text-muted);margin-top:12px"><i class="fa-solid fa-lock"></i> We respect your privacy. Unsubscribe at any time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">VELOUR</span>
+      <p>Redefining fine dining in the heart of the city. A place where culinary art meets impeccable hospitality. Open since 2013, awarded 3 Michelin stars.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">fb</a>
+        <a href="#" class="social-link">ig</a>
+        <a href="#" class="social-link">tw</a>
+        <a href="#" class="social-link">yt</a>
+        <a href="#" class="social-link">in</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Our Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="booking.html">Reservations</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Opening Hours</h4>
+      <ul>
+        <li><a href="#">Mon – Thu: 12pm – 10pm</a></li>
+        <li><a href="#">Fri – Sat: 12pm – 11:30pm</a></li>
+        <li><a href="#">Sunday: 11am – 9pm</a></li>
+        <li><a href="#">Kitchen closes 1hr before</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#"><i class="fa-solid fa-map-marker-alt"></i> 12 Luxury Lane, Mayfair</a></li>
+        <li><a href="#"><i class="fa-solid fa-phone"></i> +44 20 7946 0321</a></li>
+        <li><a href="#"><i class="fa-solid fa-envelope"></i> dine@velour.com</a></li>
+        <li><a href="#"><i class="fa-solid fa-star"></i> 3 Michelin Stars</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Velour Restaurant. All rights reserved. Crafted with ❤️</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Accessibility</a>
+    </div>
+  </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay">
+  <div class="modal">
+    <button class="modal-close"><i class="fa-solid fa-times"></i></button>
+    <div class="modal-logo">
+      <span>VELOUR</span>
+      <p>Welcome to the inner circle</p>
+    </div>
+    <div class="modal-tabs">
+      <div class="modal-tab active" data-tab="login">Sign In</div>
+      <div class="modal-tab" data-tab="signup">Create Account</div>
+    </div>
+    <!-- Login Form -->
+    <div class="modal-form active" data-form="login">
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="your@email.com">
+          <div class="form-error"></div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <input type="password" name="password" placeholder="••••••••">
+            <button type="button" class="eye-btn"><i class="fa-solid fa-eye"></i></button>
+          </div>
+          <div class="form-error"></div>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" id="rememberMe" name="remember">
+          <label for="rememberMe">Remember me for 30 days</label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Sign In</button>
+      </form>
+      <p style="text-align:center;margin-top:16px;font-size:.8rem;color:var(--text-muted)">Demo: Use any email & password (6+ chars) after signing up</p>
+    </div>
+    <!-- Signup Form -->
+    <div class="modal-form" data-form="signup">
+      <form id="signupForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="name" placeholder="John Doe">
+          <div class="form-error"></div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="your@email.com">
+          <div class="form-error"></div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <input type="password" name="password" placeholder="Min. 6 characters">
+            <button type="button" class="eye-btn"><i class="fa-solid fa-eye"></i></button>
+          </div>
+          <div class="form-error"></div>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" name="confirm" placeholder="Repeat password">
+          <div class="form-error"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Create Account</button>
+        <div class="form-success" style="display:none">
+          <span class="success-icon"><i class="fa-solid fa-gift"></i></span>
+          <h3>You're in!</h3>
+          <p>Your account has been created. Welcome to the Velour family!</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="../js/menu.js"></script>
+<script src="../js/cart.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

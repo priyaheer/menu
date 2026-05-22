@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Velour Restaurant</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .contact-section { padding: 70px 8% 100px; background: var(--black); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 50px;
+      align-items: start;
+    }
+    /* Form */
+    .contact-form-wrap {
+      background: var(--dark-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .contact-form-header {
+      padding: 28px 36px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 100%);
+    }
+    .contact-form-header h2 { font-family:var(--font-display); font-size:1.8rem; color:var(--off-white); margin-bottom:4px; }
+    .contact-form-header p { font-size:.85rem; color:var(--text-muted); }
+    .contact-form { padding: 36px; }
+    .contact-form .form-group { margin-bottom: 22px; }
+    .contact-form .form-group label {
+      display: block;
+      font-size: .72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .contact-form .form-group input,
+    .contact-form .form-group textarea,
+    .contact-form .form-group select {
+      width: 100%;
+      background: var(--dark-3);
+      border: 1px solid var(--border);
+      color: var(--off-white);
+      padding: 13px 16px;
+      border-radius: 8px;
+      font-size: .9rem;
+      transition: var(--transition-fast);
+    }
+    .contact-form .form-group input:focus,
+    .contact-form .form-group textarea:focus,
+    .contact-form .form-group select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.08);
+      outline: none;
+    }
+    .contact-form .form-group input::placeholder,
+    .contact-form .form-group textarea::placeholder { color:var(--text-muted); }
+    .contact-form .form-group textarea { resize:vertical; min-height:120px; }
+    .contact-form .form-row { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .form-error { color:var(--red); font-size:.74rem; margin-top:5px; display:none; }
+    .form-error.show { display:block; }
+
+    /* Sidebar info */
+    .contact-sidebar { display:flex; flex-direction:column; gap:20px; position:sticky; top:90px; }
+    .contact-info-card {
+      background: var(--dark-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    .contact-info-card h3 { font-family:var(--font-display); font-size:1.2rem; color:var(--off-white); margin-bottom:20px; }
+    .contact-info-card h3 span { color:var(--gold); font-style:italic; }
+    .ci-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition-fast);
+    }
+    .ci-item:last-child { border-bottom:none; }
+    .ci-item:hover .ci-icon-wrap { border-color:var(--gold); background:rgba(201,168,76,0.1); }
+    .ci-icon-wrap {
+      width: 42px; height: 42px;
+      background: var(--dark-3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex; align-items:center; justify-content:center;
+      font-size: .95rem;
+      flex-shrink: 0;
+      transition: var(--transition-fast);
+    }
+    .ci-detail { flex: 1; }
+    .ci-detail .ci-label { font-size:.68rem; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:3px; }
+    .ci-detail .ci-value { font-size:.88rem; color:var(--off-white); line-height:1.5; }
+    .ci-detail a.ci-value { transition:var(--transition-fast); }
+    .ci-detail a.ci-value:hover { color:var(--gold); }
+
+    /* Map section */
+    .map-card {
+      background: var(--dark-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .map-placeholder {
+      height: 220px;
+      background: var(--dark-3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(201,168,76,0.04) 40px, rgba(201,168,76,0.04) 41px),
+        repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(201,168,76,0.04) 40px, rgba(201,168,76,0.04) 41px);
+    }
+    .map-pin { font-size: 3rem; z-index: 1; animation: float2 3s ease-in-out infinite; }
+    .map-placeholder p { font-size:.82rem; color:var(--text-muted); z-index:1; }
+    .map-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .map-footer span { font-size:.82rem; color:var(--text-muted); }
+    .map-footer a {
+      font-size:.78rem;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: var(--transition-fast);
+    }
+    .map-footer a:hover { border-color:var(--gold); background:rgba(201,168,76,0.1); }
+
+    /* Social links large */
+    .social-section {
+      background: var(--dark-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .social-section h4 { font-size:.72rem; letter-spacing:2.5px; text-transform:uppercase; color:var(--gold); margin-bottom:16px; }
+    .social-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--dark-3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text-muted);
+      font-size: .82rem;
+      transition: var(--transition-fast);
+      cursor: pointer;
+    }
+    .social-btn:hover { border-color:var(--gold); color:var(--gold); background:rgba(201,168,76,0.08); }
+    .social-btn .s-icon { font-size:1.1rem; }
+
+    /* FAQ */
+    .faq-section { padding: 80px 8%; background: var(--dark-2); }
+    .faq-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:900px; margin:0 auto; }
+    .faq-item {
+      background: var(--dark-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .faq-question {
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: .9rem;
+      color: var(--off-white);
+      font-weight: 500;
+      transition: var(--transition-fast);
+    }
+    .faq-question:hover { color:var(--gold); }
+    .faq-icon { color:var(--gold); font-size:.8rem; transition:var(--transition-fast); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      font-size: .84rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .faq-item.open .faq-answer { max-height: 200px; padding: 0 22px 18px; }
+    .faq-item.open .faq-icon { transform:rotate(45deg); }
+
+    @media(max-width:1024px) {
+      .contact-grid { grid-template-columns:1fr; }
+      .contact-sidebar { position:static; }
+    }
+    @media(max-width:600px) {
+      .contact-form .form-row { grid-template-columns:1fr; }
+      .faq-grid { grid-template-columns:1fr; }
+      .social-grid { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body style="background:var(--black)">
+
+<div id="scroll-progress"></div>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+<div class="toast-container"></div>
+
+<nav class="navbar scrolled">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+    <div><div class="logo-text">VELOUR</div><div class="logo-sub">Fine Dining</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li>
+    <li><a href="about.html">About</a></li><li><a href="booking.html">Reservations</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+    <li><a href="admin.html">Admin</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html" class="cart-btn"><i class="fa-solid fa-cart-shopping"></i> <span class="cart-count" style="display:none">0</span></a>
+    <button class="btn-login" data-open="auth">Login</button>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav">
+  <a href="index.html">Home</a><a href="menu.html">Menu</a>
+  <a href="about.html">About</a><a href="booking.html">Reservations</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<div class="page-header">
+  <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Contact</span></div>
+  <h1>Get in <em>Touch</em></h1>
+  <p>We'd love to hear from you — whether it's a question, a special request, or just to say hello.</p>
+</div>
+
+<div class="contact-section">
+  <div class="contact-grid">
+    <!-- FORM -->
+    <div class="reveal-left">
+      <div class="contact-form-wrap">
+        <div class="contact-form-header">
+          <h2>Send Us a Message</h2>
+          <p>We typically respond within 2 hours during opening hours.</p>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name *</label>
+              <input type="text" name="name" placeholder="John Doe">
+              <div class="form-error" id="c-err-name"></div>
+            </div>
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" name="email" placeholder="your@email.com">
+              <div class="form-error" id="c-err-email"></div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" name="phone" placeholder="+1 (555) 000-0000">
+            </div>
+            <div class="form-group">
+              <label>Subject *</label>
+              <select name="subject">
+                <option value="">Select a topic</option>
+                <option>General Enquiry</option>
+                <option>Reservation Question</option>
+                <option>Private Event</option>
+                <option>Corporate Dining</option>
+                <option>Feedback</option>
+                <option>Media & Press</option>
+                <option>Careers</option>
+                <option>Other</option>
+              </select>
+              <div class="form-error" id="c-err-subject"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Message *</label>
+            <textarea name="message" placeholder="Tell us how we can help..."></textarea>
+            <div class="form-error" id="c-err-message"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:24px">
+            <input type="checkbox" id="newsletter-opt" style="accent-color:var(--gold)">
+            <label for="newsletter-opt" style="font-size:.82rem;color:var(--text-muted);cursor:none">Subscribe to our newsletter for exclusive offers</label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:16px">
+            <i class="fa-solid fa-envelope"></i> Send Message
+          </button>
+          <p style="text-align:center;font-size:.72rem;color:var(--text-muted);margin-top:12px"><i class="fa-solid fa-lock"></i> Your information is private and will never be shared.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="contact-sidebar reveal-right">
+      <!-- Contact Info -->
+      <div class="contact-info-card">
+        <h3>Contact <span>Information</span></h3>
+        <div class="ci-item">
+          <div class="ci-icon-wrap"><i class="fa-solid fa-map-marker-alt"></i></div>
+          <div class="ci-detail">
+            <span class="ci-label">Address</span>
+            <span class="ci-value">12 Luxury Lane, Mayfair<br>London, W1K 4AB</span>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon-wrap"><i class="fa-solid fa-phone"></i></div>
+          <div class="ci-detail">
+            <span class="ci-label">Phone</span>
+            <a href="tel:+4420794603210" class="ci-value">+44 20 7946 0321</a>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon-wrap"><i class="fa-solid fa-envelope"></i></div>
+          <div class="ci-detail">
+            <span class="ci-label">Email</span>
+            <a href="mailto:dine@velour.com" class="ci-value">dine@velour.com</a>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon-wrap"><i class="fa-solid fa-clock"></i></div>
+          <div class="ci-detail">
+            <span class="ci-label">Opening Hours</span>
+            <span class="ci-value">Mon–Thu: 12pm–10pm<br>Fri–Sat: 12pm–11:30pm<br>Sun: 11am–9pm</span>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon-wrap"><i class="fa-solid fa-subway"></i></div>
+          <div class="ci-detail">
+            <span class="ci-label">Nearest Tube</span>
+            <span class="ci-value">Bond Street (2 min walk)<br>Green Park (5 min walk)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="map-card">
+        <div class="map-placeholder">
+          <div class="map-pin"><i class="fa-solid fa-map-marker-alt"></i></div>
+          <p>12 Luxury Lane, Mayfair, London</p>
+        </div>
+        <div class="map-footer">
+          <span>Mayfair, London W1K 4AB</span>
+          <a href="https://maps.google.com" target="_blank">Get Directions ↗</a>
+        </div>
+      </div>
+
+      <!-- Social -->
+      <div class="social-section">
+        <h4>Follow Us</h4>
+        <div class="social-grid">
+          <a href="#" class="social-btn"><span class="s-icon"><i class="fa-brands fa-facebook-f"></i></span> Facebook</a>
+          <a href="#" class="social-btn"><span class="s-icon"><i class="fa-brands fa-instagram"></i></span> Instagram</a>
+          <a href="#" class="social-btn"><span class="s-icon"><i class="fa-brands fa-x-twitter"></i></span> Twitter</a>
+          <a href="#" class="social-btn"><span class="s-icon"><i class="fa-brands fa-youtube"></i></span> YouTube</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="section-header center reveal">
+    <div class="section-label"><span>Common Questions</span></div>
+    <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+  </div>
+  <div class="faq-grid">
+    <div class="faq-item">
+      <div class="faq-question">Do you accept walk-ins? <span class="faq-icon">+</span></div>
+      <div class="faq-answer">We do accommodate walk-ins when available, but strongly recommend reserving in advance as we're often fully booked, especially on weekends. Call us on the day to check availability.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Is there a dress code? <span class="faq-icon">+</span></div>
+      <div class="faq-answer">We ask guests to dress smart-casual or formal. We want everyone to feel elegant in our space. Sportswear and flip-flops are not permitted in the main dining room.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Do you cater for dietary requirements? <span class="faq-icon">+</span></div>
+      <div class="faq-answer">Absolutely. We accommodate all dietary needs including vegetarian, vegan, gluten-free, halal, and allergies. Please note these in your reservation so our kitchen can prepare accordingly.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Can I host a private event? <span class="faq-icon">+</span></div>
+      <div class="faq-answer">Yes! Our private dining room seats up to 20 guests and can be booked for corporate events, celebrations, and special occasions. Contact us for bespoke packages.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Is there parking nearby? <span class="faq-icon">+</span></div>
+      <div class="faq-answer">There is paid parking on Luxury Lane and at the nearby NCP Mayfair car park. We're also easily accessible by tube — Bond Street is a 2-minute walk.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Do you offer gift vouchers? <span class="faq-icon">+</span></div>
+      <div class="faq-answer">Yes! Velour gift vouchers are available in any denomination and make a perfect gift for any food lover. Email us at dine@velour.com or ask at reception.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">VELOUR</span>
+      <p>Redefining fine dining. 3 Michelin Stars. Open since 2013.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">fb</a><a href="#" class="social-link">ig</a>
+        <a href="#" class="social-link">tw</a><a href="#" class="social-link">yt</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Pages</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About</a></li><li><a href="booking.html">Reservations</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Hours</h4><ul>
+      <li><a href="#">Mon–Thu: 12pm–10pm</a></li><li><a href="#">Fri–Sat: 12pm–11:30pm</a></li>
+      <li><a href="#">Sunday: 11am–9pm</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul>
+      <li><a href="#"><i class="fa-solid fa-map-marker-alt"></i> 12 Luxury Lane, Mayfair</a></li>
+      <li><a href="#"><i class="fa-solid fa-phone"></i> +44 20 7946 0321</a></li>
+      <li><a href="#"><i class="fa-solid fa-envelope"></i> dine@velour.com</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Velour Restaurant. All rights reserved.</p>
+    <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a></div>
+  </div>
+</footer>
+
+<div class="modal-overlay">
+  <div class="modal">
+    <button class="modal-close"><i class="fa-solid fa-times"></i></button>
+    <div class="modal-logo"><span>VELOUR</span><p>Welcome back</p></div>
+    <div class="modal-tabs"><div class="modal-tab active" data-tab="login">Sign In</div><div class="modal-tab" data-tab="signup">Sign Up</div></div>
+    <div class="modal-form active" data-form="login"><form id="loginForm">
+      <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="your@email.com"><div class="form-error"></div></div>
+      <div class="form-group"><label>Password</label><div class="input-wrap"><input type="password" name="password" placeholder="••••••••"><button type="button" class="eye-btn"><i class="fa-solid fa-eye"></i></button></div><div class="form-error"></div></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Sign In</button>
+    </form></div>
+    <div class="modal-form" data-form="signup"><form id="signupForm">
+      <div class="form-group"><label>Name</label><input type="text" name="name"><div class="form-error"></div></div>
+      <div class="form-group"><label>Email</label><input type="email" name="email"><div class="form-error"></div></div>
+      <div class="form-group"><label>Password</label><div class="input-wrap"><input type="password" name="password"><button type="button" class="eye-btn"><i class="fa-solid fa-eye"></i></button></div><div class="form-error"></div></div>
+      <div class="form-group"><label>Confirm</label><input type="password" name="confirm"><div class="form-error"></div></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Create Account</button>
+      <div class="form-success" style="display:none"><span class="success-icon"><i class="fa-solid fa-gift"></i></span><h3>Welcome!</h3></div>
+    </form></div>
+  </div>
+</div>
+
+<script src="../js/cart.js"></script>
+<script src="../js/main.js"></script>
+<script>
+// Contact form validation & submission
+document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const name = form.querySelector('[name="name"]').value.trim();
+  const email = form.querySelector('[name="email"]').value.trim();
+  const subject = form.querySelector('[name="subject"]').value;
+  const message = form.querySelector('[name="message"]').value.trim();
+  
+  // Clear errors
+  ['c-err-name','c-err-email','c-err-subject','c-err-message'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) { el.textContent=''; el.classList.remove('show'); }
+  });
+  
+  let valid = true;
+  if(!name || name.length < 2) { showCErr('c-err-name','Please enter your name.'); valid=false; }
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showCErr('c-err-email','Enter a valid email.'); valid=false; }
+  if(!subject) { showCErr('c-err-subject','Please select a subject.'); valid=false; }
+  if(!message || message.length < 10) { showCErr('c-err-message','Message must be at least 10 characters.'); valid=false; }
+  
+  if(!valid) return;
+  
+  // Simulate send
+  const submitBtn = form.querySelector('button[type="submit"]');
+  submitBtn.textContent = '⏳ Sending...';
+  submitBtn.disabled = true;
+  
+  setTimeout(() => {
+    showToast('success', 'Message sent!', 'We\'ll get back to you within 2 hours.');
+    form.reset();
+    submitBtn.innerHTML = '<i class="fa-solid fa-envelope"></i> Send Message';
+    submitBtn.disabled = false;
+  }, 1500);
+});
+
+function showCErr(id, msg) {
+  const el = document.getElementById(id);
+  if(el) { el.textContent=msg; el.classList.add('show'); }
+}
+
+// FAQ accordion
+document.querySelectorAll('.faq-question').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if(!isOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>

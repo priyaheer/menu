@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | Velour Restaurant</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ---- CART PAGE STYLES ---- */
+    .cart-page { background: var(--black); min-height: 100vh; }
+    .cart-section { padding: 40px 8% 80px; }
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 30px;
+      align-items: start;
+    }
+
+    /* Cart Items Panel */
+    .cart-items-panel {
+      background: var(--dark-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .cart-panel-header {
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cart-panel-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--off-white);
+    }
+    .cart-panel-header h2 span { color: var(--gold); }
+    .clear-cart-btn {
+      background: none;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: var(--transition-fast);
+      cursor: pointer;
+    }
+    .clear-cart-btn:hover { border-color: var(--red); color: var(--red); }
+
+    #cart-items { padding: 8px 0; }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition-fast);
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .cart-item:hover { background: var(--dark-3); }
+
+    .cart-item-img {
+      width: 80px; height: 80px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .cart-item-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .cart-item:hover .cart-item-img img { transform: scale(1.05); }
+
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-name {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      color: var(--off-white);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cart-item-category {
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .cart-item-unit-price { font-size: 0.8rem; color: var(--text-muted); }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .cart-item-total {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--gold);
+      font-weight: 600;
+      min-width: 60px;
+      text-align: right;
+    }
+    .cart-remove-btn {
+      background: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition-fast);
+      cursor: pointer;
+    }
+    .cart-remove-btn:hover { border-color: var(--red); color: var(--red); background: rgba(192,57,43,0.1); }
+
+    /* Summary Panel */
+    .cart-summary-panel {
+      position: sticky;
+      top: 90px;
+    }
+    #cart-summary {
+      background: var(--dark-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .summary-header {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .summary-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--off-white);
+    }
+    .summary-body { padding: 20px 24px; }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row strong {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--off-white);
+    }
+    .summary-row.total-row {
+      padding-top: 14px;
+      margin-top: 4px;
+      border-top: 1px solid var(--border);
+      border-bottom: none;
+    }
+    .summary-row.total-row .label { color: var(--off-white); font-weight: 600; font-size: 0.95rem; }
+    .summary-discount-row .summary-discount { color: var(--green); }
+    .summary-footer { padding: 20px 24px; border-top: 1px solid var(--border); }
+
+    /* Coupon */
+    .coupon-section {
+      background: var(--dark-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    .coupon-section h4 {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    #coupon-form {
+      display: flex;
+      gap: 8px;
+    }
+    #coupon-form input {
+      flex: 1;
+      background: var(--dark-3);
+      border: 1px solid var(--border);
+      color: var(--off-white);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: var(--transition-fast);
+    }
+    #coupon-form input:focus { border-color: var(--gold); outline: none; }
+    #coupon-form input::placeholder { text-transform: none; letter-spacing: 0; color: var(--text-muted); }
+    #coupon-form button { padding: 10px 18px; font-size: 0.8rem; }
+    .coupon-feedback {
+      font-size: 0.78rem;
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+    .coupon-feedback.success { color: var(--green); background: rgba(39,174,96,0.1); }
+    .coupon-feedback.error { color: var(--red); background: rgba(192,57,43,0.1); }
+
+    /* Coupon hints */
+    .coupon-hints {
+      margin-top: 10px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .coupon-hint-code {
+      display: inline-block;
+      background: var(--dark-4);
+      border: 1px dashed var(--border);
+      color: var(--gold);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      margin: 2px 3px;
+      cursor: pointer;
+    }
+    .coupon-hint-code:hover { border-color: var(--gold); }
+
+    /* Also bought */
+    .also-bought {
+      background: var(--dark-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+    }
+    .also-bought h4 {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .suggestion-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .suggestion-item:last-child { border-bottom: none; }
+    .suggestion-item img {
+      width: 48px; height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .suggestion-info { flex: 1; }
+    .suggestion-name { font-size: 0.84rem; color: var(--off-white); margin-bottom: 2px; }
+    .suggestion-price { font-size: 0.78rem; color: var(--gold); }
+    .suggestion-add {
+      background: rgba(201,168,76,0.1);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      flex-shrink: 0;
+    }
+    .suggestion-add:hover { background: var(--gold); color: var(--black); }
+
+    /* Payment methods */
+    .payment-methods {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      justify-content: center;
+    }
+    .pay-badge {
+      background: var(--dark-3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    /* Empty cart state */
+    #cart-empty {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 40px;
+      text-align: center;
+    }
+    .empty-icon {
+      font-size: 5rem;
+      margin-bottom: 24px;
+      opacity: 0.3;
+      animation: float1 4s ease-in-out infinite;
+    }
+    #cart-empty h2 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--text-light);
+      margin-bottom: 12px;
+    }
+    #cart-empty p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 320px;
+      margin-bottom: 32px;
+    }
+    #cart-empty { display: none; }
+
+    /* Checkout button */
+    #checkout-btn {
+      width: 100%;
+      padding: 16px;
+      justify-content: center;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+    .secure-note {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+    .continue-shopping {
+      display: block;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: var(--transition-fast);
+    }
+    .continue-shopping:hover { color: var(--gold); border-color: var(--gold); }
+
+    @media(max-width:900px) {
+      .cart-layout { grid-template-columns: 1fr; }
+      .cart-summary-panel { position: static; }
+    }
+    @media(max-width:600px) {
+      .cart-section { padding: 24px 4% 60px; }
+      .cart-item { padding: 16px; gap: 12px; }
+      .cart-item-img { width: 60px; height: 60px; }
+      .cart-item-controls { gap: 8px; }
+      .cart-item-total { font-size: 1rem; min-width: 50px; }
+    }
+  </style>
+</head>
+<body class="cart-page" style="background:var(--black)">
+
+<div id="scroll-progress"></div>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+<div class="toast-container"></div>
+
+<nav class="navbar scrolled">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+    <div><div class="logo-text">VELOUR</div><div class="logo-sub">Fine Dining</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="booking.html">Reservations</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="admin.html">Admin</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html" class="cart-btn"><i class="fa-solid fa-cart-shopping"></i> <span class="cart-count" style="display:none">0</span></a>
+    <button class="btn-login" data-open="auth">Login</button>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-nav">
+  <a href="index.html">Home</a><a href="menu.html">Menu</a>
+  <a href="about.html">About</a><a href="booking.html">Reservations</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<div class="page-header">
+  <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Cart</span></div>
+  <h1>Your <em>Order</em></h1>
+  <p>Review your selections, apply discounts, and proceed to checkout.</p>
+</div>
+
+<div class="cart-section">
+  <!-- Empty State -->
+  <div id="cart-empty" style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:80px 20px">
+    <div class="empty-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+    <h2>Your cart is empty</h2>
+    <p>You haven't added anything yet. Explore our menu and discover something extraordinary.</p>
+    <a href="menu.html" class="btn btn-primary">Explore Menu</a>
+    <a href="index.html" style="margin-top:14px;font-size:.82rem;color:var(--text-muted)">← Back to Home</a>
+  </div>
+
+  <div class="cart-layout" id="cart-main-layout">
+    <!-- LEFT: Cart Items -->
+    <div>
+      <div class="cart-items-panel">
+        <div class="cart-panel-header">
+          <h2>Cart Items <span id="cart-item-count"></span></h2>
+          <button class="clear-cart-btn" id="clear-cart">Clear All</button>
+        </div>
+        <div id="cart-items"></div>
+      </div>
+
+      <!-- Also Bought Suggestions -->
+      <div class="also-bought" style="margin-top:20px">
+        <h4>You Might Also Like</h4>
+        <div class="suggestion-item">
+          <img src="https://images.unsplash.com/photo-1488477304112-4944851de03d?w=100&q=80" alt="Panna Cotta">
+          <div class="suggestion-info">
+            <div class="suggestion-name">Mango Panna Cotta</div>
+            <div class="suggestion-price">$12.99</div>
+          </div>
+          <button class="suggestion-add" onclick="window.addToCart({id:'sug1',name:'Mango Panna Cotta',price:12.99,image:'https://images.unsplash.com/photo-1488477304112-4944851de03d?w=100&q=80',category:'Desserts',quantity:1})">+</button>
+        </div>
+        <div class="suggestion-item">
+          <img src="https://images.unsplash.com/photo-1560508180-03f285f67ded?w=100&q=80" alt="Velour Sunset">
+          <div class="suggestion-info">
+            <div class="suggestion-name">Velour Sunset Cocktail</div>
+            <div class="suggestion-price">$14.99</div>
+          </div>
+          <button class="suggestion-add" onclick="window.addToCart({id:'sug2',name:'Velour Sunset',price:14.99,image:'https://images.unsplash.com/photo-1560508180-03f285f67ded?w=100&q=80',category:'Drinks',quantity:1})">+</button>
+        </div>
+        <div class="suggestion-item">
+          <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=100&q=80" alt="Soufflé">
+          <div class="suggestion-info">
+            <div class="suggestion-name">Dark Chocolate Soufflé</div>
+            <div class="suggestion-price">$14.99</div>
+          </div>
+          <button class="suggestion-add" onclick="window.addToCart({id:'sug3',name:'Dark Chocolate Soufflé',price:14.99,image:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=100&q=80',category:'Desserts',quantity:1})">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Order Summary -->
+    <div class="cart-summary-panel">
+      <!-- Coupon Code -->
+      <div class="coupon-section">
+        <h4><i class="fa-solid fa-tag"></i> Promo Code</h4>
+        <form id="coupon-form">
+          <input type="text" placeholder="Enter coupon code..." maxlength="20">
+          <button type="submit" class="btn btn-outline btn-sm">Apply</button>
+        </form>
+        <div id="coupon-feedback" class="coupon-feedback" style="display:none"></div>
+        <div class="coupon-hints">
+          Try: <span class="coupon-hint-code" onclick="document.querySelector('#coupon-form input').value='VELOUR10'">VELOUR10</span>
+          <span class="coupon-hint-code" onclick="document.querySelector('#coupon-form input').value='SAVE20'">SAVE20</span>
+          <span class="coupon-hint-code" onclick="document.querySelector('#coupon-form input').value='WELCOME25'">WELCOME25</span>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div id="cart-summary">
+        <div class="summary-header"><h3>Order Summary</h3></div>
+        <div class="summary-body">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span class="summary-subtotal">$0.00</span>
+          </div>
+          <div class="summary-row summary-discount-row" style="display:none">
+            <span>Discount</span>
+            <span class="summary-discount">-$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Tax (8%)</span>
+            <span class="summary-tax">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery Fee</span>
+            <span class="summary-delivery">$0.00</span>
+          </div>
+          <div class="summary-row total-row">
+            <span class="label">Total</span>
+            <strong class="summary-total">$0.00</strong>
+          </div>
+        </div>
+        <div class="summary-footer">
+          <div class="payment-methods">
+            <span class="pay-badge"><i class="fa-solid fa-credit-card"></i> Visa</span>
+            <span class="pay-badge"><i class="fa-solid fa-credit-card"></i> MC</span>
+            <span class="pay-badge"><i class="fa-brands fa-paypal"></i> PayPal</span>
+            <span class="pay-badge"><i class="fa-brands fa-apple-pay"></i> Pay</span>
+          </div>
+          <button class="btn btn-primary" id="checkout-btn">
+            <i class="fa-solid fa-cart-shopping"></i> Proceed to Checkout
+          </button>
+          <p class="secure-note"><i class="fa-solid fa-lock"></i> Secure & encrypted checkout</p>
+          <a href="menu.html" class="continue-shopping" style="margin-top:12px">← Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-bottom" style="border-top:1px solid var(--border);padding:24px 8%">
+    <p>© 2025 Velour Restaurant. All rights reserved.</p>
+    <div class="footer-bottom-links"><a href="index.html">Home</a><a href="menu.html">Menu</a></div>
+  </div>
+</footer>
+
+<div class="modal-overlay">
+  <div class="modal">
+    <button class="modal-close"><i class="fa-solid fa-times"></i></button>
+    <div class="modal-logo"><span>VELOUR</span><p>Welcome back</p></div>
+    <div class="modal-tabs">
+      <div class="modal-tab active" data-tab="login">Sign In</div>
+      <div class="modal-tab" data-tab="signup">Sign Up</div>
+    </div>
+    <div class="modal-form active" data-form="login">
+      <form id="loginForm">
+        <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="your@email.com"><div class="form-error"></div></div>
+        <div class="form-group"><label>Password</label><div class="input-wrap"><input type="password" name="password" placeholder="••••••••"><button type="button" class="eye-btn"><i class="fa-solid fa-eye"></i></button></div><div class="form-error"></div></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Sign In</button>
+      </form>
+    </div>
+    <div class="modal-form" data-form="signup">
+      <form id="signupForm">
+        <div class="form-group"><label>Name</label><input type="text" name="name" placeholder="Your Name"><div class="form-error"></div></div>
+        <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="your@email.com"><div class="form-error"></div></div>
+        <div class="form-group"><label>Password</label><div class="input-wrap"><input type="password" name="password" placeholder="Min 6 chars"><button type="button" class="eye-btn"><i class="fa-solid fa-eye"></i></button></div><div class="form-error"></div></div>
+        <div class="form-group"><label>Confirm</label><input type="password" name="confirm" placeholder="Repeat password"><div class="form-error"></div></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Create Account</button>
+        <div class="form-success" style="display:none"><span class="success-icon"><i class="fa-solid fa-gift"></i></span><h3>Welcome!</h3></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="../js/cart.js"></script>
+<script src="../js/main.js"></script>
+<script>
+  // Clear cart
+  document.getElementById('clear-cart')?.addEventListener('click', () => {
+    if (confirm('Remove all items from cart?')) {
+      localStorage.removeItem('velour_cart');
+      updateCartCount();
+      renderCartPage();
+      showToast('info', 'Cart cleared', 'All items have been removed.');
+    }
+  });
+
+  // Update coupon feedback visibility
+  const origFeedback = document.getElementById('coupon-feedback');
+  const originalForm = document.getElementById('coupon-form');
+  if(originalForm && origFeedback) {
+    originalForm.addEventListener('submit', () => {
+      origFeedback.style.display = 'block';
+    });
+  }
+
+  // Show cart count in header
+  function updateCartItemCount() {
+    const cart = JSON.parse(localStorage.getItem('velour_cart') || '[]');
+    const el = document.getElementById('cart-item-count');
+    if(el) el.textContent = cart.length > 0 ? `(${cart.length})` : '';
+    
+    const layout = document.getElementById('cart-main-layout');
+    const empty = document.getElementById('cart-empty');
+    if(cart.length === 0) {
+      if(layout) layout.style.display = 'none';
+      if(empty) empty.style.display = 'flex';
+    } else {
+      if(layout) layout.style.display = 'grid';
+      if(empty) empty.style.display = 'none';
+    }
+  }
+  updateCartItemCount();
+  
+  // Override renderCartPage to also update count
+  const origRender = window.renderCartPage;
+  // Poll for updates
+  setInterval(updateCartItemCount, 500);
+</script>
+</body>
+</html>

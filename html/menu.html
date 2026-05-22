@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | Velour Restaurant</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/menu.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="menu-page">
+
+<div id="scroll-progress"></div>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+<div class="toast-container"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+    <div>
+      <div class="logo-text">VELOUR</div>
+      <div class="logo-sub">Fine Dining</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html" class="active">Menu</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="booking.html">Reservations</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="admin.html">Admin</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html" class="cart-btn"><i class="fa-solid fa-cart-shopping"></i> <span class="cart-count" style="display:none">0</span></a>
+    <button class="btn-login" data-open="auth">Login</button>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+  <div class="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="menu.html">Menu</a>
+  <a href="about.html">About</a>
+  <a href="booking.html">Reservations</a>
+  <a href="contact.html">Contact</a>
+  <a href="cart.html">Cart <i class="fa-solid fa-cart-shopping"></i></a>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Menu</span></div>
+  <h1>Our <em>Menu</em></h1>
+  <p>Explore our curated collection of culinary masterpieces, crafted fresh daily from the world's finest ingredients.</p>
+</div>
+
+<!-- MENU CONTROLS -->
+<div class="menu-controls">
+  <div class="search-wrap">
+    <input type="text" id="menu-search" placeholder="Search dishes, ingredients...">
+    <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
+  </div>
+  <select id="menu-sort" class="sort-select">
+    <option value="popular">Sort: Most Popular</option>
+    <option value="rating">Sort: Highest Rated</option>
+    <option value="price-low">Sort: Price Low → High</option>
+    <option value="price-high">Sort: Price High → Low</option>
+    <option value="name">Sort: Name A–Z</option>
+  </select>
+</div>
+
+<!-- CATEGORIES -->
+<div class="menu-categories">
+  <button class="cat-btn active" data-cat="all"><span class="cat-emoji"><i class="fa-solid fa-utensils"></i></span> All Items <span class="cat-count">0</span></button>
+  <button class="cat-btn" data-cat="pizza"><span class="cat-emoji"><i class="fa-solid fa-pizza-slice"></i></span> Pizza <span class="cat-count">0</span></button>
+  <button class="cat-btn" data-cat="burgers"><span class="cat-emoji"><i class="fa-solid fa-hamburger"></i></span> Burgers <span class="cat-count">0</span></button>
+  <button class="cat-btn" data-cat="drinks"><span class="cat-emoji"><i class="fa-solid fa-cocktail"></i></span> Drinks <span class="cat-count">0</span></button>
+  <button class="cat-btn" data-cat="desserts"><span class="cat-emoji"><i class="fa-solid fa-ice-cream"></i></span> Desserts <span class="cat-count">0</span></button>
+  <button class="cat-btn" data-cat="indian"><span class="cat-emoji"><i class="fa-solid fa-bowl-food"></i></span> Indian <span class="cat-count">0</span></button>
+  <button class="cat-btn" data-cat="chinese"><span class="cat-emoji"><i class="fa-solid fa-utensils"></i></span> Chinese <span class="cat-count">0</span></button>
+  <button class="cat-btn" data-cat="pasta"><span class="cat-emoji"><i class="fa-solid fa-pasta"></i></span> Pasta <span class="cat-count">0</span></button>
+</div>
+
+<!-- MENU GRID -->
+<div class="menu-grid-section">
+  <div class="section-head-row">
+    <h2>All <span>Dishes</span></h2>
+    <span class="results-count" id="results-count">Loading...</span>
+  </div>
+  <div class="menu-grid" id="menu-grid">
+    <!-- Skeleton loaders -->
+    <div class="menu-card" style="pointer-events:none">
+      <div class="menu-card-img"><div class="skeleton" style="height:200px;border-radius:0"></div></div>
+      <div class="menu-card-body">
+        <div class="skeleton" style="height:18px;width:70%;margin-bottom:10px"></div>
+        <div class="skeleton" style="height:12px;width:100%;margin-bottom:6px"></div>
+        <div class="skeleton" style="height:12px;width:80%;margin-bottom:16px"></div>
+        <div class="skeleton" style="height:36px"></div>
+      </div>
+    </div>
+    <div class="menu-card" style="pointer-events:none">
+      <div class="menu-card-img"><div class="skeleton" style="height:200px;border-radius:0"></div></div>
+      <div class="menu-card-body">
+        <div class="skeleton" style="height:18px;width:60%;margin-bottom:10px"></div>
+        <div class="skeleton" style="height:12px;width:100%;margin-bottom:6px"></div>
+        <div class="skeleton" style="height:12px;width:75%;margin-bottom:16px"></div>
+        <div class="skeleton" style="height:36px"></div>
+      </div>
+    </div>
+    <div class="menu-card" style="pointer-events:none">
+      <div class="menu-card-img"><div class="skeleton" style="height:200px;border-radius:0"></div></div>
+      <div class="menu-card-body">
+        <div class="skeleton" style="height:18px;width:65%;margin-bottom:10px"></div>
+        <div class="skeleton" style="height:12px;width:100%;margin-bottom:6px"></div>
+        <div class="skeleton" style="height:12px;width:90%;margin-bottom:16px"></div>
+        <div class="skeleton" style="height:36px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK VIEW MODAL -->
+<div class="quick-view-modal" id="quickViewModal">
+  <div class="quick-view-inner">
+    <div class="quick-view-img">
+      <img class="qv-img" src="" alt="">
+      <button class="quick-view-close"><i class="fa-solid fa-times"></i></button>
+    </div>
+    <div class="quick-view-body">
+      <div class="section-label" style="margin-bottom:8px"><span>Quick View</span></div>
+      <h2 class="qv-name">Item Name</h2>
+      <div class="qv-rating test-rating" style="margin-bottom:12px">★★★★★</div>
+      <p class="qv-desc">Description here</p>
+      <div class="qv-tags"></div>
+      <div class="qv-price-row">
+        <span class="qv-price">$0.00</span>
+        <span class="qv-calories">0 cal</span>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:4px">
+        <button class="btn btn-primary qv-add-btn" style="flex:1;justify-content:center">Add to Cart</button>
+        <a href="menu.html" class="btn btn-outline" style="flex:0">View Menu</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="margin-top:0">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">VELOUR</span>
+      <p>Redefining fine dining in the heart of the city. Open since 2013, awarded 3 Michelin stars.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">fb</a>
+        <a href="#" class="social-link">ig</a>
+        <a href="#" class="social-link">tw</a>
+        <a href="#" class="social-link">yt</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Pages</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About</a></li><li><a href="booking.html">Reservations</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Hours</h4><ul>
+      <li><a href="#">Mon–Thu: 12pm–10pm</a></li><li><a href="#">Fri–Sat: 12pm–11:30pm</a></li><li><a href="#">Sunday: 11am–9pm</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul>
+      <li><a href="#"><i class="fa-solid fa-map-marker-alt"></i> 12 Luxury Lane, Mayfair</a></li>
+      <li><a href="#"><i class="fa-solid fa-phone"></i> +44 20 7946 0321</a></li>
+      <li><a href="#"><i class="fa-solid fa-envelope"></i> dine@velour.com</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Velour Restaurant. All rights reserved.</p>
+    <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a></div>
+  </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay">
+  <div class="modal">
+    <button class="modal-close"><i class="fa-solid fa-times"></i></button>
+    <div class="modal-logo"><span>VELOUR</span><p>Welcome to the inner circle</p></div>
+    <div class="modal-tabs">
+      <div class="modal-tab active" data-tab="login">Sign In</div>
+      <div class="modal-tab" data-tab="signup">Create Account</div>
+    </div>
+    <div class="modal-form active" data-form="login">
+      <form id="loginForm">
+        <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="your@email.com"><div class="form-error"></div></div>
+        <div class="form-group"><label>Password</label><div class="input-wrap"><input type="password" name="password" placeholder="••••••••"><button type="button" class="eye-btn"><i class="fa-solid fa-eye"></i></button></div><div class="form-error"></div></div>
+        <div class="form-check"><input type="checkbox" id="rm" name="remember"><label for="rm">Remember me</label></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Sign In</button>
+      </form>
+    </div>
+    <div class="modal-form" data-form="signup">
+      <form id="signupForm">
+        <div class="form-group"><label>Full Name</label><input type="text" name="name" placeholder="John Doe"><div class="form-error"></div></div>
+        <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="your@email.com"><div class="form-error"></div></div>
+        <div class="form-group"><label>Password</label><div class="input-wrap"><input type="password" name="password" placeholder="Min 6 chars"><button type="button" class="eye-btn"><i class="fa-solid fa-eye"></i></button></div><div class="form-error"></div></div>
+        <div class="form-group"><label>Confirm Password</label><input type="password" name="confirm" placeholder="Repeat password"><div class="form-error"></div></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Create Account</button>
+        <div class="form-success" style="display:none"><span class="success-icon"><i class="fa-solid fa-gift"></i></span><h3>You're in!</h3><p>Welcome to Velour!</p></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="../js/menu.js"></script>
+<script src="../js/cart.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

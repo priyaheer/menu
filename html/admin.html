@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Admin Dashboard — Velour Restaurant</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  </head>
+  <body class="admin-section">
+
+    <!-- Toasts -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <!-- NAVBAR (shared site nav) -->
+    <nav class="navbar">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+        <div>
+          <div class="logo-text">VELOUR</div>
+          <div class="logo-sub">Fine Dining</div>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="booking.html">Reservations</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="admin.html" class="active">Admin</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="../html/cart.html" class="cart-btn"><i class="fa-solid fa-cart-shopping"></i> <span class="cart-count" style="display:none">0</span></a>
+        <button class="btn-login" data-open="auth">Sign In</button>
+        <button class="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+
+    <!-- HERO / HEADER -->
+    <header class="admin-hero" role="banner">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-left">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+              <ol>
+                <li><a href="index.html">Home</a></li>
+                <li>Admin</li>
+              </ol>
+            </nav>
+            <h1 class="hero-title">Admin Dashboard</h1>
+            <p class="hero-sub">Manage orders, menus, reservations, and customers from a single control panel.</p>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-outline" id="impersonateBtn">Impersonate User</button>
+            <button class="btn btn-primary" id="newItemBtn">+ New Menu Item</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-dashboard" id="admin-dashboard">
+
+      <div class="dashboard-grid">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" role="navigation" aria-label="Admin navigation">
+          <div class="sidebar-inner">
+            <div class="admin-profile">
+              <img src="../images/admin-avatar.jpg" alt="Admin" class="profile-avatar">
+              <div>
+                <div class="profile-name">Alex Morgan</div>
+                <div class="profile-role muted">General Manager</div>
+              </div>
+            </div>
+            <nav class="admin-nav">
+              <ul>
+                <li><a href="#overview" class="active">Overview</a></li>
+                <li><a href="#orders">Orders</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#bookings">Bookings</a></li>
+                <li><a href="#customers">Customers</a></li>
+                <li><a href="#analytics">Analytics</a></li>
+                <li><a href="#settings">Settings</a></li>
+                <li><a href="#logs">System Logs</a></li>
+              </ul>
+            </nav>
+            <div class="sidebar-footer">
+              <button class="btn btn-ghost" id="signOutBtn">Sign Out</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <section class="admin-main">
+
+          <!-- Overview Cards -->
+          <div id="overview" class="cards-row">
+            <article class="admin-card">
+              <h4>Orders Today</h4>
+              <div class="card-value">128</div>
+              <div class="card-meta muted">12 new since yesterday</div>
+            </article>
+            <article class="admin-card">
+              <h4>Revenue</h4>
+              <div class="card-value">$5,420</div>
+              <div class="card-meta muted">Net (today)</div>
+            </article>
+            <article class="admin-card">
+              <h4>Reservations</h4>
+              <div class="card-value">22</div>
+              <div class="card-meta muted">Upcoming</div>
+            </article>
+            <article class="admin-card">
+              <h4>Active Guests</h4>
+              <div class="card-value">54</div>
+              <div class="card-meta muted">In-house</div>
+            </article>
+          </div>
+
+          <!-- Orders Table -->
+          <section id="orders" class="panel">
+            <div class="panel-head">
+              <h3>Recent Orders</h3>
+              <div class="panel-actions">
+                <input class="form-control" placeholder="Search orders, names or IDs">
+                <button class="btn btn-outline">Export CSV</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#ORD-10234</td>
+                    <td>Sarah K.</td>
+                    <td>Truffle Tagliatelle ×1</td>
+                    <td>$29.99</td>
+                    <td>Card</td>
+                    <td><span class="badge badge-success">Completed</span></td>
+                    <td>
+                      <button class="btn-sm">View</button>
+                      <button class="btn-sm btn-outline">Refund</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#ORD-10235</td>
+                    <td>James C.</td>
+                    <td>Butter Chicken ×2</td>
+                    <td>$39.98</td>
+                    <td>PayPal</td>
+                    <td><span class="badge badge-warning">Preparing</span></td>
+                    <td>
+                      <button class="btn-sm">View</button>
+                      <button class="btn-sm btn-outline">Cancel</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Menu Management -->
+          <section id="menu" class="panel">
+            <div class="panel-head">
+              <h3>Menu Management</h3>
+              <div class="panel-actions">
+                <button class="btn btn-primary" id="addMenuItemBtn">Add Item</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="grid-2">
+                <div>
+                  <form id="menuItemForm" class="form-card">
+                    <div class="form-row input-group">
+                      <label>Item Name</label>
+                      <input class="form-control" name="itemName" placeholder="Roasted Sea Bass" required>
+                    </div>
+                    <div class="form-row input-group">
+                      <label>Category</label>
+                      <select class="form-control" name="category">
+                        <option>Starters</option>
+                        <option>Main</option>
+                        <option>Dessert</option>
+                        <option>Drinks</option>
+                      </select>
+                    </div>
+                    <div class="form-row input-group">
+                      <label>Price</label>
+                      <input class="form-control" name="price" type="number" step="0.01" placeholder="19.99">
+                    </div>
+                    <div class="form-row input-group">
+                      <label>Tags</label>
+                      <input class="form-control" name="tags" placeholder="spicy, gluten-free">
+                    </div>
+                    <div class="form-row">
+                      <button class="btn btn-primary">Save Item</button>
+                      <button type="reset" class="btn btn-ghost">Reset</button>
+                    </div>
+                  </form>
+                </div>
+                <div>
+                  <div class="mini-list">
+                    <div class="mini-item">
+                      <div class="mini-item-info">
+                        <div class="mini-name">Truffle Tagliatelle</div>
+                        <div class="mini-meta muted">Main • $29.99</div>
+                      </div>
+                      <div class="mini-actions">
+                        <button class="btn-sm">Edit</button>
+                        <button class="btn-sm btn-outline">Delete</button>
+                      </div>
+                    </div>
+                    <div class="mini-item">
+                      <div class="mini-item-info">
+                        <div class="mini-name">Butter Chicken Royal</div>
+                        <div class="mini-meta muted">Main • $19.99</div>
+                      </div>
+                      <div class="mini-actions">
+                        <button class="btn-sm">Edit</button>
+                        <button class="btn-sm btn-outline">Delete</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bookings -->
+          <section id="bookings" class="panel">
+            <div class="panel-head"><h3>Reservations</h3></div>
+            <div class="panel-body">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>Booking ID</th><th>Name</th><th>Date</th><th>Time</th><th>Guests</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>#BKG-3012</td><td>Olivia P.</td><td>2026-05-12</td><td>19:00</td><td>4</td><td><span class="badge">Confirmed</span></td><td><button class="btn-sm">View</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Customers -->
+          <section id="customers" class="panel">
+            <div class="panel-head"><h3>Customers</h3></div>
+            <div class="panel-body">
+              <div class="customers-grid">
+                <article class="customer-card">
+                  <img src="../images/reviewer-1.jpg" alt="Customer"/>
+                  <h4>Sarah Kellerman</h4>
+                  <p class="muted">Frequent diner — 12 visits</p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- Analytics Placeholder -->
+          <section id="analytics" class="panel">
+            <div class="panel-head"><h3>Analytics</h3></div>
+            <div class="panel-body">
+              <div class="chart-placeholder" aria-hidden="true">[Revenue / Orders chart placeholder]</div>
+            </div>
+          </section>
+
+          <!-- Logs -->
+          <section id="logs" class="panel">
+            <div class="panel-head"><h3>System Logs</h3></div>
+            <div class="panel-body">
+              <pre class="logs">2026-05-11 09:12:34 - Order #ORD-10235 status changed to Preparing
+2026-05-11 09:02:05 - New booking #BKG-3012 received</pre>
+            </div>
+          </section>
+
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- MODALS -->
+    <div id="confirmModal" class="modal-overlay" aria-hidden="true">
+      <div class="modal">
+        <button class="modal-close"><i class="fa-solid fa-times"></i></button>
+        <h3>Confirm Action</h3>
+        <p>Are you sure you want to proceed?</p>
+        <div class="modal-actions"><button class="btn btn-primary">Yes, proceed</button><button class="btn btn-ghost modal-close">Cancel</button></div>
+      </div>
+    </div>
+
+    <div id="itemModal" class="modal-overlay" aria-hidden="true">
+      <div class="modal">
+        <button class="modal-close"><i class="fa-solid fa-times"></i></button>
+        <h3>Add / Edit Menu Item</h3>
+        <form class="form-card">
+          <div class="input-group"><label>Item name</label><input class="form-control"></div>
+          <div class="input-group"><label>Price</label><input class="form-control" type="number" step="0.01"></div>
+          <div class="input-group"><label>Category</label><select class="form-control"><option>Main</option></select></div>
+          <div class="modal-actions"><button class="btn btn-primary">Save</button><button class="btn btn-ghost modal-close">Cancel</button></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Loading state -->
+    <div id="adminLoader" class="loading-state" aria-hidden="true"><div class="loader-spinner"></div></div>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <h4>Velour Admin</h4>
+          <p class="muted">Manage your restaurant operations securely.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Support</h5>
+          <ul><li><a href="#">Contact</a></li><li><a href="#">Docs</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h5>Version</h5>
+          <p class="muted">v1.0.0 • Last updated 2026-05-11</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../js/admin.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

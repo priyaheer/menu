@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Velour Restaurant</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ABOUT STYLES */
+    .about-story-section { padding: 90px 8%; background: var(--black); }
+    .about-story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+    .story-img-wrap {
+      position: relative;
+    }
+    .story-img-main {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      height: 520px;
+    }
+    .story-img-main img { width:100%; height:100%; object-fit:cover; }
+    .story-img-accent {
+      position: absolute;
+      bottom: -30px; right: -30px;
+      width: 200px; height: 200px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 4px solid var(--black);
+      box-shadow: var(--shadow-dark);
+    }
+    .story-img-accent img { width:100%; height:100%; object-fit:cover; }
+    .story-badge {
+      position: absolute;
+      top: 30px; left: -20px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--black);
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(201,168,76,0.4);
+    }
+    .story-badge .badge-num { font-family: var(--font-display); font-size: 2rem; line-height: 1; display: block; }
+    .story-badge .badge-text { font-size: .72rem; letter-spacing: 2px; text-transform: uppercase; }
+    .story-body { padding: 10px 0; }
+    .story-body p { font-size:.95rem; color:var(--text-muted); line-height:1.9; margin-bottom:16px; }
+    .story-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 28px 0;
+    }
+    .highlight-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      background: var(--dark-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: var(--transition-fast);
+    }
+    .highlight-item:hover { border-color: var(--gold); }
+    .hi-icon { font-size:1.3rem; flex-shrink:0; }
+    .hi-text strong { display:block; font-size:.86rem; color:var(--off-white); margin-bottom:2px; }
+    .hi-text span { font-size:.78rem; color:var(--text-muted); }
+
+    /* MISSION VISION */
+    .mv-section { padding: 90px 8%; background: var(--dark-2); }
+    .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .mv-card {
+      background: var(--dark-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .mv-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); }
+    .mv-card::before {
+      content: '';
+      position: absolute;
+      top: -50px; right: -50px;
+      width: 150px; height: 150px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    }
+    .mv-icon { font-size:2.5rem; margin-bottom:20px; display:block; }
+    .mv-card h3 { font-family:var(--font-display); font-size:1.6rem; color:var(--gold-light); margin-bottom:16px; }
+    .mv-card p { font-size:.9rem; color:var(--text-muted); line-height:1.9; }
+
+    /* TIMELINE */
+    .timeline-section { padding: 90px 8%; background: var(--black); }
+    .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold), var(--gold), transparent);
+      transform: translateX(-50%);
+    }
+    .timeline-item {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 50px;
+      position: relative;
+    }
+    .timeline-item:nth-child(odd) { flex-direction: row; }
+    .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+    .timeline-side {
+      flex: 1;
+      text-align: right;
+    }
+    .timeline-item:nth-child(even) .timeline-side { text-align: left; }
+    .timeline-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .timeline-dot {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      display: flex; align-items: center; justify-content: center;
+      font-size:1.1rem;
+      box-shadow: 0 0 20px rgba(201,168,76,0.3);
+      flex-shrink: 0;
+    }
+    .timeline-year {
+      font-family: var(--font-display);
+      font-size:1.1rem;
+      color: var(--gold);
+      font-weight:700;
+    }
+    .timeline-content {
+      flex: 1;
+      background: var(--dark-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: var(--transition);
+    }
+    .timeline-content:hover { border-color: rgba(201,168,76,0.4); }
+    .timeline-content h4 { font-family:var(--font-heading); font-size:1rem; color:var(--off-white); margin-bottom:6px; }
+    .timeline-content p { font-size:.82rem; color:var(--text-muted); line-height:1.7; }
+
+    /* AWARDS */
+    .awards-section { padding: 90px 8%; background: var(--dark-2); }
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .award-card {
+      background: var(--dark-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .award-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-6px); box-shadow: var(--shadow-gold); }
+    .award-icon { font-size:2.5rem; margin-bottom:14px; display:block; }
+    .award-card h4 { font-family:var(--font-heading); font-size:.95rem; color:var(--off-white); margin-bottom:6px; }
+    .award-card p { font-size:.78rem; color:var(--text-muted); line-height:1.6; }
+    .award-year { display:inline-block; margin-top:10px; background:rgba(201,168,76,0.1); border:1px solid var(--border); color:var(--gold); font-size:.7rem; padding:3px 10px; border-radius:20px; }
+
+    /* TEAM */
+    .team-section { padding: 90px 8%; background: var(--black); }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .team-card {
+      background: var(--dark-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .team-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,0.3); }
+    .team-img {
+      height: 240px;
+      overflow: hidden;
+      position: relative;
+    }
+    .team-img img { width:100%; height:100%; object-fit:cover; filter:grayscale(20%); transition:all 0.4s ease; }
+    .team-card:hover .team-img img { transform:scale(1.06); filter:grayscale(0%); }
+    .team-social {
+      position: absolute;
+      bottom: -40px;
+      left: 0; right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      transition: var(--transition);
+    }
+    .team-card:hover .team-social { bottom: 0; }
+    .team-social a {
+      width: 32px; height: 32px;
+      background: rgba(201,168,76,0.2);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .72rem;
+      color: var(--gold);
+      transition: var(--transition-fast);
+    }
+    .team-social a:hover { background: var(--gold); color: var(--black); }
+    .team-body { padding: 20px; }
+    .team-name { font-family:var(--font-heading); font-size:1rem; color:var(--off-white); margin-bottom:4px; }
+    .team-role { font-size:.72rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+    .team-bio { font-size:.78rem; color:var(--text-muted); line-height:1.7; }
+
+    @media(max-width:1024px) {
+      .about-story-grid { grid-template-columns:1fr; }
+      .story-img-wrap { height:400px; }
+      .story-img-main { height:100%; }
+      .story-img-accent { display:none; }
+      .awards-grid { grid-template-columns:repeat(2,1fr); }
+      .team-grid { grid-template-columns:repeat(2,1fr); }
+    }
+    @media(max-width:768px) {
+      .mv-grid { grid-template-columns:1fr; }
+      .timeline::before { left:24px; }
+      .timeline-item, .timeline-item:nth-child(even) { flex-direction:column; padding-left:60px; }
+      .timeline-center { position:absolute; left:0; top:0; }
+      .timeline-side { text-align:left; display:none; }
+      .awards-grid { grid-template-columns:1fr 1fr; }
+      .team-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:480px) {
+      .awards-grid { grid-template-columns:1fr; }
+      .team-grid { grid-template-columns:1fr; }
+      .story-highlights { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body style="background:var(--black)">
+
+<div id="scroll-progress"></div>
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+<div class="toast-container"></div>
+
+<nav class="navbar scrolled">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+    <div><div class="logo-text">VELOUR</div><div class="logo-sub">Fine Dining</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="booking.html">Reservations</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="admin.html">Admin</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html" class="cart-btn"><i class="fa-solid fa-cart-shopping"></i> <span class="cart-count" style="display:none">0</span></a>
+    <button class="btn-login" data-open="auth">Login</button>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-nav">
+  <a href="index.html">Home</a><a href="menu.html">Menu</a>
+  <a href="about.html">About</a><a href="booking.html">Reservations</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<div class="page-header">
+  <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>About</span></div>
+  <h1>Our <em>Story</em></h1>
+  <p>A decade of passion, craft, and culinary devotion — the story behind Velour Restaurant.</p>
+</div>
+
+<!-- OUR STORY -->
+<section class="about-story-section">
+  <div class="about-story-grid">
+    <div class="story-img-wrap reveal-left">
+      <div class="story-img-main">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt="Restaurant Interior">
+      </div>
+      <div class="story-img-accent">
+        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=300&q=80" alt="Chef">
+      </div>
+      <div class="story-badge">
+        <span class="badge-num">3 <i class="fa-solid fa-star"></i></span>
+        <span class="badge-text">Michelin</span>
+      </div>
+    </div>
+    <div class="story-body reveal-right">
+      <div class="section-label"><span>Who We Are</span></div>
+      <h2 class="section-title">Born from a <em>Passion</em> for Excellence</h2>
+      <p>Velour was founded in 2013 by Chef Antoine Beaumont with a single, audacious vision: to create a dining experience that transcends the meal and becomes a cherished memory. What began as a 30-seat intimate bistro on Luxury Lane has grown into one of London's most celebrated fine dining destinations.</p>
+      <p>We believe that extraordinary food is the foundation of human connection. Every dish we craft is a conversation — between tradition and innovation, between the land and the table, between our chefs and our guests.</p>
+      <p>Today, led by a world-class team of culinary artists, Velour holds 3 Michelin stars and continues to push the boundaries of what fine dining can be.</p>
+      <div class="story-highlights">
+        <div class="highlight-item">
+          <span class="hi-icon"><i class="fa-solid fa-globe"></i></span>
+          <div class="hi-text"><strong>Global Ingredients</strong><span>Sourced from 23 countries</span></div>
+        </div>
+        <div class="highlight-item">
+          <span class="hi-icon"><i class="fa-solid fa-seedling"></i></span>
+          <div class="hi-text"><strong>Farm to Table</strong><span>60% locally sourced</span></div>
+        </div>
+        <div class="highlight-item">
+          <span class="hi-icon"><i class="fa-solid fa-user-chef"></i></span>
+          <div class="hi-text"><strong>Expert Team</strong><span>28 culinary professionals</span></div>
+        </div>
+        <div class="highlight-item">
+          <span class="hi-icon"><i class="fa-solid fa-recycle"></i></span>
+          <div class="hi-text"><strong>Sustainable</strong><span>Zero food waste policy</span></div>
+        </div>
+      </div>
+      <a href="booking.html" class="btn btn-primary">Reserve a Table →</a>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section class="mv-section">
+  <div class="section-header center reveal">
+    <div class="section-label"><span>Our Purpose</span></div>
+    <h2 class="section-title">Mission & <em>Vision</em></h2>
+  </div>
+  <div class="mv-grid">
+    <div class="mv-card reveal-left">
+      <span class="mv-icon"><i class="fa-solid fa-bullseye"></i></span>
+      <h3>Our Mission</h3>
+      <p>To create transformative dining experiences that celebrate the finest culinary traditions while boldly pushing creative boundaries. We are committed to sourcing sustainably, cooking with integrity, and serving every guest with genuine warmth and unwavering attention to detail.</p>
+      <p style="margin-top:16px">Every plate that leaves our kitchen is a promise — of quality, creativity, and care.</p>
+    </div>
+    <div class="mv-card reveal-right">
+      <span class="mv-icon"><i class="fa-solid fa-microscope"></i></span>
+      <h3>Our Vision</h3>
+      <p>To be recognised globally as the gold standard of progressive fine dining — a place where the world's best chefs aspire to cook, where guests return for life's most meaningful moments, and where every meal is a story worth telling for years to come.</p>
+      <p style="margin-top:16px">We envision a world where exceptional food brings people closer together.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="section-header center reveal">
+    <div class="section-label"><span>Our Journey</span></div>
+    <h2 class="section-title">A Decade of <em>Excellence</em></h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-side"><div style="font-size:.82rem;color:var(--text-muted)">The beginning</div></div>
+      <div class="timeline-center">
+        <div class="timeline-dot"><i class="fa-solid fa-utensils"></i></div>
+        <div class="timeline-year">2013</div>
+      </div>
+      <div class="timeline-content">
+        <h4>Velour Opens Its Doors</h4>
+        <p>Chef Antoine Beaumont opens a 30-seat restaurant on Luxury Lane with £40,000 in savings and a dream. The first night was fully booked within hours of the announcement.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-side"><div style="font-size:.82rem;color:var(--text-muted)">Recognition</div></div>
+      <div class="timeline-center">
+        <div class="timeline-dot"><i class="fa-solid fa-star"></i></div>
+        <div class="timeline-year">2015</div>
+      </div>
+      <div class="timeline-content">
+        <h4>First Michelin Star</h4>
+        <p>Velour is awarded its first Michelin star, catapulting it onto the world stage. Reservations immediately booked out 3 months in advance. The team grows to 18.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-side"><div style="font-size:.82rem;color:var(--text-muted)">Expansion</div></div>
+      <div class="timeline-center">
+        <div class="timeline-dot"><i class="fa-solid fa-building"></i></div>
+        <div class="timeline-year">2017</div>
+      </div>
+      <div class="timeline-content">
+        <h4>Renovation & Second Star</h4>
+        <p>A major renovation expands seating to 80 covers, adds a private dining room and bar. Chef Priya Nair joins as Head of Asian Cuisine. A second Michelin star follows.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-side"><div style="font-size:.82rem;color:var(--text-muted)">Partnership</div></div>
+      <div class="timeline-center">
+        <div class="timeline-dot"><i class="fa-solid fa-seedling"></i></div>
+        <div class="timeline-year">2019</div>
+      </div>
+      <div class="timeline-content">
+        <h4>The Farm Partnership</h4>
+        <p>Velour partners with 12 local farms across the UK, committing to 60% locally sourced ingredients and launching its zero-waste sustainability programme.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-side"><div style="font-size:.82rem;color:var(--text-muted)">Pinnacle</div></div>
+      <div class="timeline-center">
+        <div class="timeline-dot"><i class="fa-solid fa-trophy"></i></div>
+        <div class="timeline-year">2022</div>
+      </div>
+      <div class="timeline-content">
+        <h4>Three Michelin Stars</h4>
+        <p>Velour achieves the pinnacle of fine dining recognition — three Michelin stars. Named #4 in The World's 50 Best Restaurants. Chef Antoine is awarded Chef of the Year.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-side"><div style="font-size:.82rem;color:var(--text-muted)">Today</div></div>
+      <div class="timeline-center">
+        <div class="timeline-dot"><i class="fa-solid fa-rocket"></i></div>
+        <div class="timeline-year">2025</div>
+      </div>
+      <div class="timeline-content">
+        <h4>The Future is Velour</h4>
+        <p>12 years, 3 Michelin stars, 15,000+ guests, and still growing. We're expanding our Chef's Table programme and launching a culinary academy for the next generation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section class="awards-section">
+  <div class="section-header center reveal">
+    <div class="section-label"><span>Recognition</span></div>
+    <h2 class="section-title">Awards & <em>Achievements</em></h2>
+  </div>
+  <div class="awards-grid">
+    <div class="award-card reveal">
+      <span class="award-icon"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+      <h4>3 Michelin Stars</h4>
+      <p>The highest recognition in fine dining, awarded and retained since 2022.</p>
+      <span class="award-year">2022 – 2025</span>
+    </div>
+    <div class="award-card reveal">
+      <span class="award-icon"><i class="fa-solid fa-trophy"></i></span>
+      <h4>World's 50 Best</h4>
+      <p>Ranked #4 in the prestigious World's 50 Best Restaurants annual ranking.</p>
+      <span class="award-year">2023 & 2024</span>
+    </div>
+    <div class="award-card reveal">
+      <span class="award-icon"><i class="fa-solid fa-user-chef"></i></span>
+      <h4>Chef of the Year</h4>
+      <p>Chef Antoine Beaumont named Chef of the Year by the UK Restaurant Awards.</p>
+      <span class="award-year">2022</span>
+    </div>
+    <div class="award-card reveal">
+      <span class="award-icon"><i class="fa-solid fa-seedling"></i></span>
+      <h4>Green Star Award</h4>
+      <p>Michelin Green Star for outstanding commitment to sustainable gastronomy.</p>
+      <span class="award-year">2021 – 2025</span>
+    </div>
+    <div class="award-card reveal">
+      <span class="award-icon"><i class="fa-solid fa-wine-glass"></i></span>
+      <h4>Best Wine Program</h4>
+      <p>James Beard Award for exceptional wine curation and sommelier service.</p>
+      <span class="award-year">2024</span>
+    </div>
+    <div class="award-card reveal">
+      <span class="award-icon"><i class="fa-solid fa-palette"></i></span>
+      <h4>Best Pastry Chef</h4>
+      <p>Chef Marco Ricci wins the Remy Martin Best Pastry Chef award.</p>
+      <span class="award-year">2023</span>
+    </div>
+    <div class="award-card reveal">
+      <span class="award-icon"><i class="fa-solid fa-medal"></i></span>
+      <h4>Forbes 5-Star</h4>
+      <p>Forbes Travel Guide Five-Star Award for outstanding guest experience.</p>
+      <span class="award-year">2020 – 2025</span>
+    </div>
+    <div class="award-card reveal">
+      <span class="award-icon"><i class="fa-solid fa-newspaper"></i></span>
+      <h4>Times Restaurant of Year</h4>
+      <p>The Times & Sunday Times named Velour Restaurant of the Year.</p>
+      <span class="award-year">2023</span>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section">
+  <div class="section-header center reveal">
+    <div class="section-label"><span>The People</span></div>
+    <h2 class="section-title">Our <em>Dream Team</em></h2>
+    <p class="section-subtitle">28 passionate culinary professionals united by a shared obsession with perfection.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-img">
+        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&q=80" alt="Antoine">
+        <div class="team-social">
+          <a href="#">in</a><a href="#">ig</a><a href="#">tw</a>
+        </div>
+      </div>
+      <div class="team-body">
+        <div class="team-name">Antoine Beaumont</div>
+        <div class="team-role">Executive Chef & Founder</div>
+        <div class="team-bio">Paris-trained, 3 Michelin stars, 28 years experience across 14 countries.</div>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-img">
+        <img src="https://images.unsplash.com/photo-1530099486328-e021101a494a?w=400&q=80" alt="Priya">
+        <div class="team-social"><a href="#">in</a><a href="#">ig</a></div>
+      </div>
+      <div class="team-body">
+        <div class="team-name">Priya Nair</div>
+        <div class="team-role">Head of Asian Cuisine</div>
+        <div class="team-bio">Mumbai raised, Tokyo trained. Blends Indian and Japanese culinary traditions masterfully.</div>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-img">
+        <img src="https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?w=400&q=80" alt="Marco">
+        <div class="team-social"><a href="#">in</a><a href="#">ig</a></div>
+      </div>
+      <div class="team-body">
+        <div class="team-name">Marco Ricci</div>
+        <div class="team-role">Pastry & Dessert Chef</div>
+        <div class="team-bio">Former Eleven Madison Park. Award-winning pastry artist with a poetic touch.</div>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-img">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&q=80" alt="Sophia">
+        <div class="team-social"><a href="#">in</a><a href="#">ig</a></div>
+      </div>
+      <div class="team-body">
+        <div class="team-name">Sophia Laurent</div>
+        <div class="team-role">Head Sommelier</div>
+        <div class="team-bio">WSET Level 4 Diploma. Curates our 800-label wine cellar with exceptional taste.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section style="padding:80px 8%;background:var(--dark-2);border-top:1px solid var(--border);text-align:center">
+  <div class="reveal">
+    <div class="section-label" style="justify-content:center"><span>Join Us</span></div>
+    <h2 class="section-title">Experience <em>Velour</em> for Yourself</h2>
+    <p class="section-subtitle" style="margin:0 auto 36px">Every reservation is the beginning of a story. We'd be honoured to be a part of yours.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a href="booking.html" class="btn btn-primary"><i class="fa-solid fa-calendar-days"></i> Reserve a Table</a>
+      <a href="menu.html" class="btn btn-outline"><i class="fa-solid fa-utensils"></i> Explore Menu</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">VELOUR</span>
+      <p>Redefining fine dining. 3 Michelin Stars. Open since 2013.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">fb</a><a href="#" class="social-link">ig</a>
+        <a href="#" class="social-link">tw</a><a href="#" class="social-link">yt</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Pages</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About</a></li><li><a href="booking.html">Reservations</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Hours</h4><ul>
+      <li><a href="#">Mon–Thu: 12pm–10pm</a></li><li><a href="#">Fri–Sat: 12pm–11:30pm</a></li>
+      <li><a href="#">Sunday: 11am–9pm</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul>
+      <li><a href="#"><i class="fa-solid fa-map-marker-alt"></i> 12 Luxury Lane, Mayfair</a></li>
+      <li><a href="#"><i class="fa-solid fa-phone"></i> +44 20 7946 0321</a></li>
+      <li><a href="#"><i class="fa-solid fa-envelope"></i> dine@velour.com</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Velour Restaurant. All rights reserved.</p>
+    <div class="footer-bottom-links"><a href="#">Privacy</a><a href="#">Terms</a></div>
+  </div>
+</footer>
+
+<div class="modal-overlay">
+  <div class="modal">
+    <button class="modal-close"><i class="fa-solid fa-times"></i></button>
+    <div class="modal-logo"><span>VELOUR</span><p>Welcome back</p></div>
+    <div class="modal-tabs"><div class="modal-tab active" data-tab="login">Sign In</div><div class="modal-tab" data-tab="signup">Sign Up</div></div>
+    <div class="modal-form active" data-form="login"><form id="loginForm">
+      <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="your@email.com"><div class="form-error"></div></div>
+          <div class="form-group"><label>Password</label><div class="input-wrap"><input type="password" name="password" placeholder="••••••••"><button type="button" class="eye-btn"><i class="fa-solid fa-eye"></i></button></div><div class="form-error"></div></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Sign In</button>
+    </form></div>
+    <div class="modal-form" data-form="signup"><form id="signupForm">
+      <div class="form-group"><label>Name</label><input type="text" name="name"><div class="form-error"></div></div>
+      <div class="form-group"><label>Email</label><input type="email" name="email"><div class="form-error"></div></div>
+      <div class="form-group"><label>Password</label><div class="input-wrap"><input type="password" name="password"><button type="button" class="eye-btn"><i class="fa-solid fa-eye"></i></button></div><div class="form-error"></div></div>
+      <div class="form-group"><label>Confirm</label><input type="password" name="confirm"><div class="form-error"></div></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Create Account</button>
+      <div class="form-success" style="display:none"><span class="success-icon"><i class="fa-solid fa-gift"></i></span><h3>Welcome!</h3></div>
+    </form></div>
+  </div>
+</div>
+
+<script src="../js/cart.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>
